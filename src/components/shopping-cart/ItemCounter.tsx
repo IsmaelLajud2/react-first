@@ -1,5 +1,10 @@
+interface Props {
+  productItem: string;
+  quantity?: number 
+}
 
-export const ItemCounter = () => {
+
+export const ItemCounter = ({productItem , quantity} : Props) => {
   return (
     <section
     style={{
@@ -11,10 +16,9 @@ export const ItemCounter = () => {
       <span
       style={{
         width:150
-      }}
-      >Nintendo 2</span>
+      }}>{productItem}</span>
       <button>+1</button>
-      <span>10</span>
+      <span>{quantity}</span>
       <button>-1</button>
 
 
