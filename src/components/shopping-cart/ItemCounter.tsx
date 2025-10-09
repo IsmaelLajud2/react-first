@@ -1,10 +1,24 @@
+import { useState } from "react";
+
+
 interface Props {
   productItem: string;
   quantity?: number 
 }
 
+export const ItemCounter = ({productItem , quantity = 1} : Props) => {
 
-export const ItemCounter = ({productItem , quantity} : Props) => {
+
+const [count, setCount] = useState(quantity) 
+
+
+const handleAdd =() =>{
+  setCount( count + 1)
+}
+const handleSubstract  =() =>{
+    setCount( count -1)
+
+}  
   return (
     <section
     style={{
@@ -17,9 +31,13 @@ export const ItemCounter = ({productItem , quantity} : Props) => {
       style={{
         width:150
       }}>{productItem}</span>
-      <button>+1</button>
-      <span>{quantity}</span>
-      <button>-1</button>
+      <button
+     onClick={handleAdd}
+      >+ 1</button>
+      <span>{count}</span>
+      <button onClick={handleSubstract}>
+      -1
+      </button>
 
 
       </section>
