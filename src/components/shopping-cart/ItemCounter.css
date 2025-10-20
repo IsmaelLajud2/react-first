@@ -1,0 +1,8 @@
+.sectiongap {
+    display: flex;
+    gap: 20;
+}
+
+.item-text {
+    width: 150px;
+}

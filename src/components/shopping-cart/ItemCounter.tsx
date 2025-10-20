@@ -1,6 +1,5 @@
 import { useState } from "react";
-
-
+import './ItemCounter.css'
 interface Props {
   productItem: string;
   quantity?: number 
@@ -16,24 +15,26 @@ const handleAdd =() =>{
   setCount( count + 1)
 }
 const handleSubstract  =() =>{
+  
+  if (count === 1 ) return
     setCount( count -1)
 
-}  
+} 
+
   return (
+    
     <section
-    style={{
-      display:"flex",
-      alignItems:"center",
-      gap:10
-    }}
+    className="sectiongap"
     >
       <span
+      className="item-text"
       style={{
-        width:150
-      }}>{productItem}</span>
+        color: count <= 1 ? "red" : "black"
+      }}
+      >{productItem}</span>
       <button
      onClick={handleAdd}
-      >+ 1</button>
+     >+ 1</button>
       <span>{count}</span>
       <button onClick={handleSubstract}>
       -1
@@ -41,5 +42,6 @@ const handleSubstract  =() =>{
 
 
       </section>
+
   )
 }
